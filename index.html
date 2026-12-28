@@ -1,111 +1,71 @@
-<!DOCTYPE html>
-<html lang="am">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html><html lang="am"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Horn Chase</title>
+<title>Misrak Endet Adersh?</title>
 <style>
 body{font-family:system-ui;margin:0;background:#f7f5f0;color:#111}
-header{position:sticky;top:0;background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
-button{background:#e8b33d;border:0;padding:10px 16px;border-radius:20px;font-weight:700;cursor:pointer}
-main{max-width:900px;margin:auto;padding:16px}
-.card{background:#fff;padding:16px;margin:12px 0;border-radius:12px}
-.tag{color:#b00;font-weight:700;font-size:13px}
-small{color:#666}
-input{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc}
-</style>
-</head>
-<body>
-<header>
-<b data-i="title"></b>
-<button id="langBtn" onclick="toggleLang()"></button>
-</header>
-
+header{position:sticky;top:0;background:#078930;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
+button{background:#fcdd09;border:0;padding:10px 14px;border-radius:20px;font-weight:700}
+main{max-width:900px;margin:auto;padding:16px}.card{background:#fff;padding:16px;margin:12px 0;border-radius:12px}
+.tag{color:#da121a;font-weight:700}small{color:#555}a{color:#065a9c}
+.src a{display:inline-block;margin:4px;padding:7px 10px;background:#eee;border-radius:16px;text-decoration:none}
+input{width:92%;padding:12px}
+</style></head><body>
+<header><b data-i="title"></b><button onclick="toggleLang()" id="btn"></button></header>
 <main>
-<h1 data-i="slogan"></h1>
-<p data-i="intro"></p>
+<h1 data-i="title"></h1><p><b data-i="first"></b></p>
+<p data-i="intro"></p><p><small data-i="director"></small></p>
 
-<section class="card">
-<div class="tag" data-i="daily"></div>
-<h2 data-i="headline"></h2>
-<p data-i="summary"></p>
-<small data-i="sources"></small>
-</section>
+<section class="card"><div class="tag" data-i="daily"></div>
+<h2 data-i="headline"></h2><p data-i="summary"></p></section>
 
-<h2 data-i="storylines"></h2>
-<div id="stories"></div>
+<h2 data-i="coverage"></h2><div class="card" data-i="countries"></div>
 
-<h2 data-i="correspondents"></h2>
-<div class="card"><b>Selam A.</b><p data-i="beat1"></p></div>
-<div class="card"><b>Caalaa B.</b><p data-i="beat2"></p></div>
+<h2 data-i="sources"></h2><div class="card src">
+<a href="https://www.reuters.com/world/africa/">Reuters</a>
+<a href="https://addisstandard.com">Addis Standard</a>
+<a href="https://sudantribune.com">Sudan Tribune</a>
+<a href="https://sputnikglobe.com">Sputnik</a>
+<a href="https://www.france24.com/en/africa/">France 24</a>
+<a href="https://www.trtworld.com/africa">TRT World</a>
+<a href="https://www.cgtn.com">CGTN</a>
+<a href="https://ians.in">IANS India</a>
+<a href="https://www.thehindu.com/news/international/">The Hindu</a>
+<a href="https://www.iom.int">IOM</a>
+<a href="https://www.unhcr.org">UNHCR</a>
+<a href="https://thedefensepost.com">Defense Post</a>
+<a href="https://military.africa">Military Africa</a>
+</div>
+
+<h2 data-i="analysis"></h2><div class="card">
+<b>Red Sea Power Play: Eritrea & Egypt vs Ethiopia & UAE</b>
+<p>Dr. Kjetil Tronvoll - Scholars Unravel Middle East</p>
+<a href="https://youtu.be/eUrKUzwxJ7M">▶ Watch on YouTube</a>
+</div>
 
 <h2 data-i="newsletter"></h2>
 <form class="card" onsubmit="event.preventDefault();alert(t[lang].done)">
-<input type="email" required placeholder="email@example.com">
-<br><br><button data-i="subscribe"></button>
-</form>
+<input type="email" required placeholder="email@example.com"><br><br>
+<button data-i="subscribe"></button></form>
 </main>
-
 <script>
-let lang = localStorage.lang || 'am';
-
-const t = {
-am:{
-btn:'Afaan Oromoo ⇄',
-title:'ሆርን ቼስ',
-slogan:'ጫጫታ ቀንሷል። ምልክት ጨምሯል።',
-intro:'ምንጮችን እንከታተላለን፣ ታሪኩን ለሳምንታት እንከታተላለን፣ ምንጩንም እናሳያለን።',
-daily:'የዕለቱ ማጠቃለያ',
-headline:'ኢትዮጵያ እና ሱዳን ድንበር ውጥረት',
-summary:'ጋላባት አካባቢ ፍልሚያ፣ ሰዎች መፈናቀል፣ ሁለቱም ወገኖች እርስ በርስ መወንጀል። የተረጋገጠውን ከይገባኛል እንለያለን።',
-sources:'ምንጮች: Reuters • Addis Standard • Sudan Tribune • IOM',
-storylines:'የታሪክ መስመሮች',
-correspondents:'ዘጋቢዎቻችን',
-beat1:'ኢትዮጵያ እና ቀንድ አፍሪካ',
-beat2:'ሱዳን እና ድንበር ደህንነት',
-newsletter:'የዕለቱ ማጠቃለያ በኢሜይል',
-subscribe:'ይመዝገቡ',
-done:'ተመዝግበዋል!',
-stories:[
-['ኢትዮጵያ-ሱዳን ድንበር','ንቁ • ዛሬ ተዘምኗል'],
-['የሱዳን ጦርነት','ንቁ • ዛሬ ተዘምኗል'],
-['ቀይ ባሕር','በክትትል ላይ']
-]
-},
-om:{
-btn:'አማርኛ ⇄',
-title:'Horn Chase',
-slogan:'Sagalee xiqqaa. Mallattoo guddaa.',
-intro:'Madda hordofna, seenaa torban hordofna, madda isaa ni agarsiisna.',
-daily:'Gabaasa Guyyaa',
-headline:'Waldhabdee Daangaa Itoophiyaa fi Sudaan',
-summary:'Lola naannoo Gallabat, buqqaatota, wal himachuu. Kan mirkanaa’e fi himannaa adda baasna.',
-sources:'Madda: Reuters • Addis Standard • Sudan Tribune • IOM',
-storylines:'Sarara Seenaa',
-correspondents:'Gaazexeessitoota Keenya',
-beat1:'Itoophiyaa fi Gaafa Afrikaa',
-beat2:'Sudaan fi Nageenya Daangaa',
-newsletter:'Gabaasa Guyyaa Imeeliin',
-subscribe:'Galmaa’i',
-done:'Galmoofteetta!',
-stories:[
-['Daangaa Itoophiyaa-Sudaan','Sochii qaba • Har’a haaromfame'],
-['Waraana Sudaan','Sochii qaba • Har’a haaromfame'],
-['Galaana Diimaa','Hordoffii irra jira']
-]
-}
+let lang=localStorage.lang||'am';
+const t={
+am:{btn:'Afaan Oromoo ⇄',title:'ምሥራቅ እንዴት አደርሽ?',first:'ለኢትዮጵያ የመጀመሪያው የራሱ ዓይነት AI የዜና መጽሔት መድረክ',
+intro:'ለኢትዮጵያውያን እና ለዲያስፖራው: እዚያ ምን እየሆነ ነው? በየቀኑ ጠዋት 7:00 ሰዓት።',
+director:'የገጽ ዳይሬክተር: Kassahun Abera Melka',daily:'የዕለቱ ሪፖርት - 7:00 ጠዋት',
+headline:'ኢትዮጵያ፣ ሱዳን እና ቀይ ባሕር ውጥረት',
+summary:'ጋላባት ድንበር ፍልሚያ፣ RSF፣ TPLF፣ ኤርትራ እና ግብፅ። የተረጋገጠውን ከይገባኛል እንለያለን፣ ምንጩንም እናገናኛለን።',
+coverage:'የምንዘግባቸው',countries:'ኢትዮጵያ • ሱዳን • ኤርትራ • TPLF • RSF • ሶማሊያ • ኬንያ • ጅቡቲ • ደቡብ ሱዳን • ግብፅ',
+sources:'የተገናኙ የዜና ምንጮች',analysis:'የክልል ፖለቲካ ትንታኔ',newsletter:'የዕለቱ ዜና በኢሜይል',subscribe:'ይመዝገቡ',done:'ተመዝግበዋል!'},
+om:{btn:'አማርኛ ⇄',title:'Baha, Akkam Bulte?',first:'Waltajjii oduu AI Itoophiyaaf isa jalqabaa gosa isaa',
+intro:'Itoophiyaanotaa fi diyaaspooraaf: Achitti maaltu ta’aa jira? Guyyaa guyyaan ganama 7:00.',
+director:'Daayirektara Fuulaa: Kassahun Abera Melka',daily:'Gabaasa Guyyaa - Ganama 7:00',
+headline:'Waldhabdee Itoophiyaa, Sudaan fi Galaana Diimaa',
+summary:'Lola daangaa Gallabat, RSF, TPLF, Eritrea fi Gibxii. Kan mirkanaa’e adda baasna, madda ni hidhna.',
+coverage:'Kan Gabaasnu',countries:'Itoophiyaa • Sudaan • Eritrea • TPLF • RSF • Somaaliyaa • Keeniyaa • Jibuutii • Sudaan Kibbaa • Gibxii',
+sources:'Madda Oduu Hidhaman',analysis:'Xiinxala Siyaasa Naannoo',newsletter:'Oduu Guyyaa Imeeliin',subscribe:'Galmaa’i',done:'Galmoofteetta!'}
 };
-
-function render(){
-document.documentElement.lang = lang=='am'?'am':'om';
-document.getElementById('langBtn').textContent=t[lang].btn;
-document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[lang][e.dataset.i]);
-document.getElementById('stories').innerHTML =
-t[lang].stories.map(s=>`<div class="card"><b>${s[0]}</b><br><small>${s[1]}</small></div>`).join('');
-localStorage.lang=lang;
-}
-function toggleLang(){lang = lang=='am'?'om':'am';render()}
-render();
-</script>
-</body>
-</html>
+function render(){document.getElementById('btn').textContent=t[lang].btn;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[lang][e.dataset.i]);localStorage.lang=lang}
+function toggleLang(){lang=lang=='am'?'om':'am';render()}render();
+</script></body></html>
