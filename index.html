@@ -1,1 +1,111 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horn Chase</title>
+<style>
+body{font-family:system-ui;margin:0;background:#f7f5f0;color:#111}
+header{position:sticky;top:0;background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
+button{background:#e8b33d;border:0;padding:10px 16px;border-radius:20px;font-weight:700;cursor:pointer}
+main{max-width:900px;margin:auto;padding:16px}
+.card{background:#fff;padding:16px;margin:12px 0;border-radius:12px}
+.tag{color:#b00;font-weight:700;font-size:13px}
+small{color:#666}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #ccc}
+</style>
+</head>
+<body>
+<header>
+<b data-i="title"></b>
+<button id="langBtn" onclick="toggleLang()"></button>
+</header>
 
+<main>
+<h1 data-i="slogan"></h1>
+<p data-i="intro"></p>
+
+<section class="card">
+<div class="tag" data-i="daily"></div>
+<h2 data-i="headline"></h2>
+<p data-i="summary"></p>
+<small data-i="sources"></small>
+</section>
+
+<h2 data-i="storylines"></h2>
+<div id="stories"></div>
+
+<h2 data-i="correspondents"></h2>
+<div class="card"><b>Selam A.</b><p data-i="beat1"></p></div>
+<div class="card"><b>Caalaa B.</b><p data-i="beat2"></p></div>
+
+<h2 data-i="newsletter"></h2>
+<form class="card" onsubmit="event.preventDefault();alert(t[lang].done)">
+<input type="email" required placeholder="email@example.com">
+<br><br><button data-i="subscribe"></button>
+</form>
+</main>
+
+<script>
+let lang = localStorage.lang || 'am';
+
+const t = {
+am:{
+btn:'Afaan Oromoo ⇄',
+title:'ሆርን ቼስ',
+slogan:'ጫጫታ ቀንሷል። ምልክት ጨምሯል።',
+intro:'ምንጮችን እንከታተላለን፣ ታሪኩን ለሳምንታት እንከታተላለን፣ ምንጩንም እናሳያለን።',
+daily:'የዕለቱ ማጠቃለያ',
+headline:'ኢትዮጵያ እና ሱዳን ድንበር ውጥረት',
+summary:'ጋላባት አካባቢ ፍልሚያ፣ ሰዎች መፈናቀል፣ ሁለቱም ወገኖች እርስ በርስ መወንጀል። የተረጋገጠውን ከይገባኛል እንለያለን።',
+sources:'ምንጮች: Reuters • Addis Standard • Sudan Tribune • IOM',
+storylines:'የታሪክ መስመሮች',
+correspondents:'ዘጋቢዎቻችን',
+beat1:'ኢትዮጵያ እና ቀንድ አፍሪካ',
+beat2:'ሱዳን እና ድንበር ደህንነት',
+newsletter:'የዕለቱ ማጠቃለያ በኢሜይል',
+subscribe:'ይመዝገቡ',
+done:'ተመዝግበዋል!',
+stories:[
+['ኢትዮጵያ-ሱዳን ድንበር','ንቁ • ዛሬ ተዘምኗል'],
+['የሱዳን ጦርነት','ንቁ • ዛሬ ተዘምኗል'],
+['ቀይ ባሕር','በክትትል ላይ']
+]
+},
+om:{
+btn:'አማርኛ ⇄',
+title:'Horn Chase',
+slogan:'Sagalee xiqqaa. Mallattoo guddaa.',
+intro:'Madda hordofna, seenaa torban hordofna, madda isaa ni agarsiisna.',
+daily:'Gabaasa Guyyaa',
+headline:'Waldhabdee Daangaa Itoophiyaa fi Sudaan',
+summary:'Lola naannoo Gallabat, buqqaatota, wal himachuu. Kan mirkanaa’e fi himannaa adda baasna.',
+sources:'Madda: Reuters • Addis Standard • Sudan Tribune • IOM',
+storylines:'Sarara Seenaa',
+correspondents:'Gaazexeessitoota Keenya',
+beat1:'Itoophiyaa fi Gaafa Afrikaa',
+beat2:'Sudaan fi Nageenya Daangaa',
+newsletter:'Gabaasa Guyyaa Imeeliin',
+subscribe:'Galmaa’i',
+done:'Galmoofteetta!',
+stories:[
+['Daangaa Itoophiyaa-Sudaan','Sochii qaba • Har’a haaromfame'],
+['Waraana Sudaan','Sochii qaba • Har’a haaromfame'],
+['Galaana Diimaa','Hordoffii irra jira']
+]
+}
+};
+
+function render(){
+document.documentElement.lang = lang=='am'?'am':'om';
+document.getElementById('langBtn').textContent=t[lang].btn;
+document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t[lang][e.dataset.i]);
+document.getElementById('stories').innerHTML =
+t[lang].stories.map(s=>`<div class="card"><b>${s[0]}</b><br><small>${s[1]}</small></div>`).join('');
+localStorage.lang=lang;
+}
+function toggleLang(){lang = lang=='am'?'om':'am';render()}
+render();
+</script>
+</body>
+</html>
