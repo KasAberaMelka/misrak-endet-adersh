@@ -18,8 +18,8 @@ for source,url in feeds.items():
             title=it.findtext("title",""); link=it.findtext("link","")
             desc=re.sub("<.*?>","",it.findtext("description",""))[:280]
             block=["archeolog","archaeolog","egyptolog","ramses","nigeria","malawi","cameroon"]
-if any(k in title.lower() for k in keys) and not any(b in title.lower() for b in block) and sum(1 for x in items if x["source"]==source)<4:
-                items.append({"source":source,"title":title,"link":link,"summary":desc})
+            if any(k in title.lower() for k in keys) and not any(b in title.lower() for b in block) and sum(1 for x in items if x["source"]==source)<4:
+                        items.append({"source":source,"title":title,"link":link,"summary":desc})
     except Exception as e:
         print(source,e)
 items=items[:20]
